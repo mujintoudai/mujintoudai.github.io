@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ものラジオ PoC（Keshin2D連携）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #10131c; color: #e8eaf2; }
+  header { padding: 10px 16px; display: flex; gap: 12px; align-items: baseline; border-bottom: 1px solid #262b3d; }
+  header .st { font-weight: 700; font-size: 18px; }
+  header .tag { color: #9aa3bd; font-size: 13px; }
+  header .badge { margin-left: auto; font-size: 12px; color: #ffb86b; border: 1px solid #ffb86b; border-radius: 999px; padding: 2px 10px; }
+  main { display: grid; grid-template-columns: minmax(300px, 42%) 1fr; gap: 0; min-height: calc(100vh - 49px); }
+  #stage { background: radial-gradient(120% 100% at 50% 0%, #1c2338 0%, #12172a 70%); position: relative; }
+  #stage iframe { width: 100%; height: 100%; min-height: 520px; border: 0; display: block; }
+  #panel { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+  #epTitle { font-size: 20px; font-weight: 700; line-height: 1.4; }
+  #newsLabel { font-size: 16px; font-weight: 700; color: #8fd0ff; }
+  #points { margin: 0; padding-left: 1.2em; color: #c6cbdd; line-height: 1.7; }
+  #subtitle { font-size: 22px; line-height: 1.6; min-height: 3.2em; background: #171b2a; border: 1px solid #262b3d; border-radius: 10px; padding: 14px 16px; }
+  #linkCard { font-size: 13px; color: #9aa3bd; }
+  #linkCard a { color: #8fd0ff; }
+  .controls { display: flex; align-items: center; gap: 12px; }
+  #play { font-size: 16px; padding: 10px 22px; border-radius: 999px; border: 0; background: #4f8ff7; color: #fff; cursor: pointer; }
+  #seek { flex: 1; }
+  #clock { font-variant-numeric: tabular-nums; color: #9aa3bd; font-size: 13px; }
+  #status { font-size: 12.5px; color: #9aa3bd; line-height: 1.7; border-top: 1px solid #262b3d; padding-top: 10px; }
+  #levelWrap { width: 160px; height: 8px; background: #262b3d; border-radius: 4px; overflow: hidden; display: inline-block; vertical-align: middle; }
+  #level { height: 100%; width: 0%; background: #7ee2a0; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } #stage iframe { min-height: 380px; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="st" id="stName">ものラジオ PoC</span>
+  <span class="tag" id="stTag"></span>
+  <span class="badge">PoC：音声は仮（母音トーン）</span>
+</header>
+<main>
+  <div id="stage"><iframe id="keshin" title="Keshin2D キャスター" allow="autoplay"></iframe></div>
+  <section id="panel">
+    <div id="epTitle">読み込み中…</div>
+    <div>
+      <div id="newsLabel"></div>
+      <ul id="points"></ul>
+    </div>
+    <div id="subtitle">▶ を押すと始まります</div>
+    <div id="linkCard"></div>
+    <div class="controls">
+      <button id="play">▶ 再生</button>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <span id="clock">0:00 / 0:00</span>
+    </div>
+    <audio id="voice" preload="auto"></audio>
+    <div id="status">
+      口パク連携：<span id="lipState">準備中</span> ／ 音量 <span id="levelWrap"><span id="level"></span></span>
+      <span id="vowel"></span><br>
+      キャスターは Keshin2D（クラゲちゃん・kurage02）。口の形は、再生中の音声を
+      Web Audio の AnalyserNode 経由で Keshin2D の母音推定（LPC→あいうえお）に渡して動かしています。
+    </div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const voice = $('#voice');
+let EP = null, curLine = -1, curSeg = -1;
+
+// ---- 音声グラフ（myradio 本家と同じ作り：MediaElementSource → Analyser → 出力）----
+// Keshin2D 側の口パクは、この AnalyserNode を iframe 越しに受け取って読む。
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+const srcNode = AC.createMediaElementSource(voice);
+const analyser = AC.createAnalyser();
+analyser.fftSize = 2048;
+srcNode.connect(analyser);
+analyser.connect(AC.destination);
+
+// Keshin2D ビューアを読み込み、音声ノードを渡す（同一オリジンなので直接渡せる）
+const frame = $('#keshin');
+function handAudioToKeshin() {
+  try {
+    const w = frame.contentWindow;
+    if (w) { w.__pocAnalyser = analyser; w.__pocSampleRate = AC.sampleRate; }
+  } catch (e) { /* まだ読み込み中なら次の機会に */ }
+}
+frame.addEventListener('load', () => { handAudioToKeshin(); $('#lipState').textContent = '接続済み（再生すると口が動きます）'; });
+frame.src = 'keshin/index.html?model=kurage02&ui=0&bg=transparent&mode=demo&extlip=1';
+setInterval(handAudioToKeshin, 1000); // 読み込み順の保険
+
+const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+async function init() {
+  const st = await (await fetch('station.json')).json();
+  $('#stName').textContent = st.name;
+  $('#stTag').textContent = st.tagline || '';
+  EP = await (await fetch('episodes/2026-12-01-ja.json')).json();
+  $('#epTitle').textContent = EP.title;
+  voice.src = EP.audio || 'audio/2026-12-01-ja.mp3';
+}
+init();
+
+$('#play').addEventListener('click', async () => {
+  await AC.resume();
+  handAudioToKeshin();
+  if (voice.paused) { voice.play(); $('#play').textContent = '⏸ 一時停止'; }
+  else { voice.pause(); $('#play').textContent = '▶ 再生'; }
+});
+voice.addEventListener('ended', () => { $('#play').textContent = '▶ 再生'; });
+$('#seek').addEventListener('input', (e) => {
+  if (voice.duration) voice.currentTime = (e.target.value / 1000) * voice.duration;
+});
+
+const levelBuf = new Float32Array(analyser.fftSize);
+function tick() {
+  requestAnimationFrame(tick);
+  if (!EP || !voice.duration) return;
+  const t = voice.currentTime;
+  $('#seek').value = Math.round((t / voice.duration) * 1000);
+  $('#clock').textContent = fmt(t) + ' / ' + fmt(voice.duration);
+  // 字幕（lines_timed）
+  const li = EP.lines_timed.findIndex((l) => t >= l.start && t < l.end);
+  if (li !== curLine) {
+    curLine = li;
+    $('#subtitle').textContent = li >= 0 ? EP.lines_timed[li].show : '（間）';
+  }
+  // パート表示（segments → 見出し・要点・リンクカード）
+  const si = EP.segments.findIndex((s) => t >= s.start && t < s.end);
+  if (si !== curSeg) {
+    curSeg = si;
+    const seg = EP.segments[si];
+    if (!seg) { $('#newsLabel').textContent = ''; $('#points').innerHTML = ''; $('#linkCard').innerHTML = ''; }
+    else if (seg.kind === 'news') {
+      const n = EP.news[seg.index];
+      $('#newsLabel').textContent = n.label;
+      $('#points').innerHTML = n.points.map((p) => '<li>' + p + '</li>').join('');
+      $('#linkCard').innerHTML = n.link ? '出典：<a href="' + n.link.url + '" target="_blank" rel="noopener">' + n.link.title + '</a>（' + n.link.site + '）' : '';
+    } else {
+      $('#newsLabel').textContent = seg.kind === 'opening' ? 'オープニング' : 'クロージング';
+      $('#points').innerHTML = '';
+      $('#linkCard').innerHTML = EP.highlight != null && seg.kind === 'closing'
+        ? '今日の注目：' + EP.news[EP.highlight].label : '';
+    }
+  }
+  // 音量メーター（解析が流れていることの目視確認）
+  analyser.getFloatTimeDomainData(levelBuf);
+  let sum = 0; for (let i = 0; i < levelBuf.length; i++) sum += levelBuf[i] * levelBuf[i];
+  $('#level').style.width = Math.min(100, Math.sqrt(sum / levelBuf.length) * 320) + '%';
+  // Keshin2D 側が推定した母音の読み戻し（パネルを隠していても DOM には出ている）
+  try {
+    const vw = frame.contentDocument && frame.contentDocument.querySelector('#micvowel');
+    if (vw && vw.textContent) $('#vowel').textContent = '／ 推定母音：' + vw.textContent;
+  } catch (e) { /* 読めない環境では無言 */ }
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

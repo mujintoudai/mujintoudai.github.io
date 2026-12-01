@@ -1,0 +1,34 @@
+{
+ "format": "myradio/station-1",
+ "name": "ものラジオ PoC（Keshin2D連携）",
+ "description": "myradio の番組形式に Keshin2D のキャスターと Irodori 系の声をつなぐ実験局（PoC）。",
+ "tagline": "AI・3D 朝のニュース × Keshin2D",
+ "logo": null,
+ "url": "http://127.0.0.1:8899/",
+ "repo": "https://github.com/monoradio102/myradio",
+ "language": "ja",
+ "languages": [
+  "ja"
+ ],
+ "schedule": {
+  "every": "day",
+  "time": "06:10",
+  "timezone": "Asia/Tokyo"
+ },
+ "episodes": "episodes.json",
+ "character": {
+  "pack": "keshin/models/kurage02/model.json",
+  "thumbnail": null,
+  "note": "Keshin2D 同梱モデル kurage02（MIT）"
+ },
+ "credits": [
+  "キャスター：Keshin2D 同梱モデル kurage02（MIT License）",
+  "声：PoC用プレースホルダ音声（母音トーン合成。本番は Irodori-TTS）"
+ ],
+ "caster": "声：プレースホルダ（仮）",
+ "audio": {
+  "dir": "audio",
+  "keep_days": 30
+ },
+ "weather": false
+}
