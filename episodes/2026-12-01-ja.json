@@ -1,258 +1,258 @@
 {
- "title": "ニューロンに立ち返る ― Anthropicの解釈可能性研究",
- "opening": [
-  {
-   "say": "こんにちは。今日は、アンソロピックの新しい解釈可能性の研究を紹介します。",
-   "show": "こんにちは。今日は Anthropic の新しい解釈可能性（interpretability）研究を紹介します。"
-  },
-  {
-   "say": "テーマは、エーアイの中身を理解するために、ニューロンに立ち返る、という提案です。",
-   "show": "テーマは「AIの中身を理解するために、ニューロンに立ち返る」という提案です。"
-  }
- ],
- "news": [
-  {
-   "label": "なぜニューロンは見捨てられたのか",
-   "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
-   "points": [
-    "1つのニューロンが無関係な複数の入力に反応する",
-    "概念の表し方が層ごとに変わる",
-    "事実が多数のニューロンに分散している"
-   ],
-   "lines": [
+  "title": "ニューロンに立ち返る ― Anthropicの解釈可能性研究",
+  "opening": [
     {
-     "say": "初期の解釈可能性研究は、モデルの最小単位であるニューロンを調べていました。",
-     "show": "初期の解釈可能性研究は、モデルの最小単位であるニューロンを調べていました。"
+      "say": "こんにちは。今日は、アンソロピックの新しい解釈可能性の研究を紹介します。",
+      "show": "こんにちは。今日は Anthropic の新しい解釈可能性（interpretability）研究を紹介します。"
     },
     {
-     "say": "しかしこの数年、研究者はニューロンから離れていました。理由は3つあります。",
-     "show": "しかしこの数年、研究者はニューロンから離れていました。理由は3つあります。"
-    },
-    {
-     "say": "1つ目は、1つのニューロンが、無関係な複数の入力に反応してしまうこと。",
-     "show": "① 1つのニューロンが無関係な複数の入力に反応する。"
-    },
-    {
-     "say": "2つ目は、概念の表し方が、層ごとに変わってしまうこと。",
-     "show": "② 概念の表現が層ごとに変わる。"
-    },
-    {
-     "say": "3つ目は、事実が、たくさんのニューロンに分散して書かれているように見えることです。",
-     "show": "③ 事実が多数のニューロンに分散している。"
+      "say": "テーマは、エーアイの中身を理解するために、ニューロンに立ち返る、という提案です。",
+      "show": "テーマは「AIの中身を理解するために、ニューロンに立ち返る」という提案です。"
     }
-   ],
-   "link": {
-    "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
-    "title": "Returning to the Neuron Basis for Interpretability, Part 1",
-    "site": "alignment.anthropic.com",
-    "description": "Answering Three Objections",
-    "image": null,
-    "icon": null
-   }
-  },
-  {
-   "label": "見方を変えたら、3つの問題は小さかった",
-   "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
-   "points": [
-    "反応ではなく出力への寄与を見た",
-    "無関係な概念を同時に出すのはまれ",
-    "事実は分散していても読み取れる"
-   ],
-   "lines": [
+  ],
+  "news": [
     {
-     "say": "今回の研究では、見方を変えました。ニューロンが何に反応するかではなく、そのニューロンがモデルの出力に何を加えたかを見たのです。",
-     "show": "今回の研究は「何に反応するか」ではなく「出力に何を寄与したか」を見ました。"
+      "label": "なぜニューロンは見捨てられたのか",
+      "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+      "points": [
+        "1つのニューロンが無関係な複数の入力に反応する",
+        "概念の表し方が層ごとに変わる",
+        "事実が多数のニューロンに分散している"
+      ],
+      "lines": [
+        {
+          "say": "初期の解釈可能性研究は、モデルの最小単位であるニューロンを調べていました。",
+          "show": "初期の解釈可能性研究は、モデルの最小単位であるニューロンを調べていました。"
+        },
+        {
+          "say": "しかしこの数年、研究者はニューロンから離れていました。理由は3つあります。",
+          "show": "しかしこの数年、研究者はニューロンから離れていました。理由は3つあります。"
+        },
+        {
+          "say": "1つ目は、1つのニューロンが、無関係な複数の入力に反応してしまうこと。",
+          "show": "① 1つのニューロンが無関係な複数の入力に反応する。"
+        },
+        {
+          "say": "2つ目は、概念の表し方が、層ごとに変わってしまうこと。",
+          "show": "② 概念の表現が層ごとに変わる。"
+        },
+        {
+          "say": "3つ目は、事実が、たくさんのニューロンに分散して書かれているように見えることです。",
+          "show": "③ 事実が多数のニューロンに分散している。"
+        }
+      ],
+      "link": {
+        "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+        "title": "Returning to the Neuron Basis for Interpretability, Part 1",
+        "site": "alignment.anthropic.com",
+        "description": "Answering Three Objections",
+        "image": null,
+        "icon": null
+      }
     },
     {
-     "say": "すると、3つの問題は、思われていたよりずっと小さいことが分かりました。",
-     "show": "すると3つの問題はいずれも想定より小さいことが分かりました。"
+      "label": "見方を変えたら、3つの問題は小さかった",
+      "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+      "points": [
+        "反応ではなく出力への寄与を見た",
+        "無関係な概念を同時に出すのはまれ",
+        "事実は分散していても読み取れる"
+      ],
+      "lines": [
+        {
+          "say": "今回の研究では、見方を変えました。ニューロンが何に反応するかではなく、そのニューロンがモデルの出力に何を加えたかを見たのです。",
+          "show": "今回の研究は「何に反応するか」ではなく「出力に何を寄与したか」を見ました。"
+        },
+        {
+          "say": "すると、3つの問題は、思われていたよりずっと小さいことが分かりました。",
+          "show": "すると3つの問題はいずれも想定より小さいことが分かりました。"
+        },
+        {
+          "say": "ニューロンが、無関係な概念を2つ同時に出力に加えることはまれで、その意味は、ほとんどの層でほぼ同じでした。",
+          "show": "ニューロンが無関係な概念を同時に出すのはまれで、出力の意味は層をまたいでもほぼ同じでした。"
+        },
+        {
+          "say": "事実はたしかに分散していましたが、それでも読み取ることができたそうです。",
+          "show": "事実は広く分散していても、読み取り可能でした。"
+        }
+      ],
+      "link": {
+        "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+        "title": "Returning to the Neuron Basis for Interpretability, Part 1",
+        "site": "alignment.anthropic.com",
+        "description": "Answering Three Objections",
+        "image": null,
+        "icon": null
+      }
     },
     {
-     "say": "ニューロンが、無関係な概念を2つ同時に出力に加えることはまれで、その意味は、ほとんどの層でほぼ同じでした。",
-     "show": "ニューロンが無関係な概念を同時に出すのはまれで、出力の意味は層をまたいでもほぼ同じでした。"
-    },
-    {
-     "say": "事実はたしかに分散していましたが、それでも読み取ることができたそうです。",
-     "show": "事実は広く分散していても、読み取り可能でした。"
+      "label": "応用編：追加学習なしで安全対策に",
+      "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+      "points": [
+        "有害テキストの検出",
+        "挙動の誘導（ステアリング）",
+        "ファインチューニングに隠れた挙動の発見"
+      ],
+      "lines": [
+        {
+          "say": "続編では、この知見を、オープンウェイトモデルで実際に応用しています。",
+          "show": "Part 2 では、オープンウェイトモデルでこの知見を応用しています。"
+        },
+        {
+          "say": "追加の学習なしに、有害なテキストの検出、モデルの挙動の誘導、そして、ファインチューニングされたモデルに隠れた挙動の発見ができたといいます。",
+          "show": "追加学習なしに、有害テキスト検出・挙動の誘導・隠れた挙動の発見ができました。"
+        }
+      ],
+      "link": {
+        "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+        "title": "Returning to the Neuron Basis for Interpretability, Part 2",
+        "site": "alignment.anthropic.com",
+        "description": "Using Neurons For Safety Applications",
+        "image": null,
+        "icon": null
+      }
     }
-   ],
-   "link": {
-    "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
-    "title": "Returning to the Neuron Basis for Interpretability, Part 1",
-    "site": "alignment.anthropic.com",
-    "description": "Answering Three Objections",
-    "image": null,
-    "icon": null
-   }
-  },
-  {
-   "label": "応用編：追加学習なしで安全対策に",
-   "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
-   "points": [
-    "有害テキストの検出",
-    "挙動の誘導（ステアリング）",
-    "ファインチューニングに隠れた挙動の発見"
-   ],
-   "lines": [
+  ],
+  "closing": [
     {
-     "say": "続編では、この知見を、オープンウェイトモデルで実際に応用しています。",
-     "show": "Part 2 では、オープンウェイトモデルでこの知見を応用しています。"
+      "say": "モデルを安全にするには、まず中身を理解すること。その基本に、もう一度ニューロンから挑む研究でした。",
+      "show": "モデルを安全にするには、まず中身を理解すること。その基本にニューロンから再挑戦する研究でした。"
     },
     {
-     "say": "追加の学習なしに、有害なテキストの検出、モデルの挙動の誘導、そして、ファインチューニングされたモデルに隠れた挙動の発見ができたといいます。",
-     "show": "追加学習なしに、有害テキスト検出・挙動の誘導・隠れた挙動の発見ができました。"
+      "say": "元の記事は、アンソロピックのアラインメントブログで読めます。それでは、また次回。",
+      "show": "原文は Anthropic の alignment ブログで読めます。それでは、また次回。"
     }
-   ],
-   "link": {
-    "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
-    "title": "Returning to the Neuron Basis for Interpretability, Part 2",
-    "site": "alignment.anthropic.com",
-    "description": "Using Neurons For Safety Applications",
-    "image": null,
-    "icon": null
-   }
-  }
- ],
- "closing": [
-  {
-   "say": "モデルを安全にするには、まず中身を理解すること。その基本に、もう一度ニューロンから挑む研究でした。",
-   "show": "モデルを安全にするには、まず中身を理解すること。その基本にニューロンから再挑戦する研究でした。"
-  },
-  {
-   "say": "元の記事は、アンソロピックのアラインメントブログで読めます。それでは、また次回。",
-   "show": "原文は Anthropic の alignment ブログで読めます。それでは、また次回。"
-  }
- ],
- "highlight": 1,
- "format": "monoradio/news-1",
- "date": "2026-12-01",
- "lang": "ja",
- "source_post": "https://x.com/AnthropicAI/status/2125365268381929637",
- "audio": "audio/2026-12-01-ja.mp3",
- "poc_note": "台本は本番の回の内容。仮なのは音声だけ（母音トーン合成）。lines_timed/segments は say の文字数から約7.5文字/秒で見積もった仮タイミング。本番は Irodori-TTS の実測で付け直す。",
- "lines_timed": [
-  {
-   "start": 0.6,
-   "end": 5.4,
-   "show": "こんにちは。今日は Anthropic の新しい解釈可能性（interpretability）研究を紹介します。",
-   "part": 0
-  },
-  {
-   "start": 5.65,
-   "end": 10.983,
-   "show": "テーマは「AIの中身を理解するために、ニューロンに立ち返る」という提案です。",
-   "part": 0
-  },
-  {
-   "start": 12.033,
-   "end": 16.967,
-   "show": "初期の解釈可能性研究は、モデルの最小単位であるニューロンを調べていました。",
-   "part": 1
-  },
-  {
-   "start": 17.217,
-   "end": 22.15,
-   "show": "しかしこの数年、研究者はニューロンから離れていました。理由は3つあります。",
-   "part": 1
-  },
-  {
-   "start": 22.4,
-   "end": 27.067,
-   "show": "① 1つのニューロンが無関係な複数の入力に反応する。",
-   "part": 1
-  },
-  {
-   "start": 27.317,
-   "end": 30.917,
-   "show": "② 概念の表現が層ごとに変わる。",
-   "part": 1
-  },
-  {
-   "start": 31.167,
-   "end": 36.633,
-   "show": "③ 事実が多数のニューロンに分散している。",
-   "part": 1
-  },
-  {
-   "start": 37.683,
-   "end": 46.083,
-   "show": "今回の研究は「何に反応するか」ではなく「出力に何を寄与したか」を見ました。",
-   "part": 2
-  },
-  {
-   "start": 46.333,
-   "end": 51.0,
-   "show": "すると3つの問題はいずれも想定より小さいことが分かりました。",
-   "part": 2
-  },
-  {
-   "start": 51.25,
-   "end": 58.317,
-   "show": "ニューロンが無関係な概念を同時に出すのはまれで、出力の意味は層をまたいでもほぼ同じでした。",
-   "part": 2
-  },
-  {
-   "start": 58.567,
-   "end": 63.367,
-   "show": "事実は広く分散していても、読み取り可能でした。",
-   "part": 2
-  },
-  {
-   "start": 64.417,
-   "end": 68.95,
-   "show": "Part 2 では、オープンウェイトモデルでこの知見を応用しています。",
-   "part": 3
-  },
-  {
-   "start": 69.2,
-   "end": 78.4,
-   "show": "追加学習なしに、有害テキスト検出・挙動の誘導・隠れた挙動の発見ができました。",
-   "part": 3
-  },
-  {
-   "start": 79.45,
-   "end": 85.983,
-   "show": "モデルを安全にするには、まず中身を理解すること。その基本にニューロンから再挑戦する研究でした。",
-   "part": 4
-  },
-  {
-   "start": 86.233,
-   "end": 91.567,
-   "show": "原文は Anthropic の alignment ブログで読めます。それでは、また次回。",
-   "part": 4
-  }
- ],
- "segments": [
-  {
-   "kind": "opening",
-   "index": null,
-   "start": 0.6,
-   "end": 10.983
-  },
-  {
-   "kind": "news",
-   "index": 0,
-   "start": 12.033,
-   "end": 36.633
-  },
-  {
-   "kind": "news",
-   "index": 1,
-   "start": 37.683,
-   "end": 63.367
-  },
-  {
-   "kind": "news",
-   "index": 2,
-   "start": 64.417,
-   "end": 78.4
-  },
-  {
-   "kind": "closing",
-   "index": null,
-   "start": 79.45,
-   "end": 91.567
-  }
- ],
- "seconds": 93.067
+  ],
+  "highlight": 1,
+  "format": "monoradio/news-1",
+  "date": "2026-12-01",
+  "lang": "ja",
+  "source_post": "https://x.com/AnthropicAI/status/2125365268381929637",
+  "audio": "audio/2026-12-01-ja.mp3",
+  "poc_note": "音声は Irodori-TTS 実音声（発注005：参照音声B＋length-check で意味の単位ごとに生成し、単位ごとに前後の異音・無音をトリム、1.1倍速、単位間ポーズ 0.30 秒／行間 0.50 秒で組み立て）。タイミングは実測ベース。",
+  "lines_timed": [
+    {
+      "start": 0.5,
+      "end": 6.186,
+      "show": "こんにちは。今日は Anthropic の新しい解釈可能性（interpretability）研究を紹介します。",
+      "part": 0
+    },
+    {
+      "start": 6.686,
+      "end": 12.842,
+      "show": "テーマは「AIの中身を理解するために、ニューロンに立ち返る」という提案です。",
+      "part": 0
+    },
+    {
+      "start": 13.342,
+      "end": 19.653,
+      "show": "初期の解釈可能性研究は、モデルの最小単位であるニューロンを調べていました。",
+      "part": 1
+    },
+    {
+      "start": 20.153,
+      "end": 26.508,
+      "show": "しかしこの数年、研究者はニューロンから離れていました。理由は3つあります。",
+      "part": 1
+    },
+    {
+      "start": 27.008,
+      "end": 32.453,
+      "show": "① 1つのニューロンが無関係な複数の入力に反応する。",
+      "part": 1
+    },
+    {
+      "start": 32.953,
+      "end": 37.768,
+      "show": "② 概念の表現が層ごとに変わる。",
+      "part": 1
+    },
+    {
+      "start": 38.268,
+      "end": 44.393,
+      "show": "③ 事実が多数のニューロンに分散している。",
+      "part": 1
+    },
+    {
+      "start": 44.893,
+      "end": 55.206,
+      "show": "今回の研究は「何に反応するか」ではなく「出力に何を寄与したか」を見ました。",
+      "part": 2
+    },
+    {
+      "start": 55.706,
+      "end": 61.973,
+      "show": "すると3つの問題はいずれも想定より小さいことが分かりました。",
+      "part": 2
+    },
+    {
+      "start": 62.473,
+      "end": 71.206,
+      "show": "ニューロンが無関係な概念を同時に出すのはまれで、出力の意味は層をまたいでもほぼ同じでした。",
+      "part": 2
+    },
+    {
+      "start": 71.706,
+      "end": 77.908,
+      "show": "事実は広く分散していても、読み取り可能でした。",
+      "part": 2
+    },
+    {
+      "start": 78.408,
+      "end": 83.135,
+      "show": "Part 2 では、オープンウェイトモデルでこの知見を応用しています。",
+      "part": 3
+    },
+    {
+      "start": 83.635,
+      "end": 95.414,
+      "show": "追加学習なしに、有害テキスト検出・挙動の誘導・隠れた挙動の発見ができました。",
+      "part": 3
+    },
+    {
+      "start": 95.914,
+      "end": 103.266,
+      "show": "モデルを安全にするには、まず中身を理解すること。その基本にニューロンから再挑戦する研究でした。",
+      "part": 4
+    },
+    {
+      "start": 103.766,
+      "end": 109.344,
+      "show": "原文は Anthropic の alignment ブログで読めます。それでは、また次回。",
+      "part": 4
+    }
+  ],
+  "segments": [
+    {
+      "kind": "opening",
+      "index": null,
+      "start": 0.5,
+      "end": 12.842
+    },
+    {
+      "kind": "news",
+      "index": 0,
+      "start": 13.342,
+      "end": 44.393
+    },
+    {
+      "kind": "news",
+      "index": 1,
+      "start": 44.893,
+      "end": 77.908
+    },
+    {
+      "kind": "news",
+      "index": 2,
+      "start": 78.408,
+      "end": 95.414
+    },
+    {
+      "kind": "closing",
+      "index": null,
+      "start": 95.914,
+      "end": 109.344
+    }
+  ],
+  "seconds": 109.644
 }
