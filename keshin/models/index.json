@@ -1,6 +1,16 @@
 {
   "models": [
-    { "name": "kurage02", "label": "クラゲちゃん" },
-    { "name": "chiwa", "label": "チワちゃん" }
+    {
+      "name": "kurage02",
+      "label": "クラゲちゃん"
+    },
+    {
+      "name": "chiwa",
+      "label": "チワちゃん"
+    },
+    {
+      "name": "smokecodex",
+      "label": "秘書コード"
+    }
   ]
 }
