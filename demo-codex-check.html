@@ -85,7 +85,7 @@ function handAudioToKeshin() {
   } catch (e) { /* まだ読み込み中なら次の機会に */ }
 }
 frame.addEventListener('load', () => { handAudioToKeshin(); $('#lipState').textContent = '接続済み（再生すると口が動きます）'; });
-frame.src = 'keshin/index.html?model=smokecodex&ui=0&bg=transparent&mode=demo&extlip=1';
+frame.src = 'keshin/index.html?model=smokecodex&ui=0&bg=transparent&mode=demo&extlip=1&bodysway=1';
 setInterval(handAudioToKeshin, 1000); // 読み込み順の保険
 
 const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');

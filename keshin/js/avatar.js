@@ -723,6 +723,7 @@ const swayByLayer = {};
 let lastYawS = null;
 const YAW_TEST = q.has('yawTest');
 const EXPR_TEST = q.get('exprTest');
+const BODYSWAY = q.has('bodysway');   // 確認用（チェックページ専用）: おまかせの体の揺れを増幅する
 const forcedSway = q.has('sway') ? +q.get('sway') : null;
 // 確認用: sway= で止めるとき、毛束ごとの毛先の遅れを、束ごとに違う向きへ入れる量（束どうしが離れたとき、下から何が見えるかを確かめる）
 const swaySpread = q.has('swaySpread') ? +q.get('swaySpread') : 0;
@@ -2699,6 +2700,10 @@ function runDemo(time) {
   for (const k of ['yaw', 'pitch', 'roll']) { const v = k === 'yaw' ? yaw : k === 'pitch' ? pitch : roll, P = P_OF[k]; target[k] = cur[k] = clamp(v, P.min, P.max); }
   target.bodyX = clamp(hv[0] * 0.45 + act.leanNow, -1, 1);
   body.act = by;
+  if (BODYSWAY) {   // 確認用（?bodysway=1）: 体の揺れを増幅し、髪が体に追従して揺れるのを目で確認できるようにする。頭と表情には触らない
+    target.bodyX = clamp(target.bodyX * 1.6 + 0.5 * Math.sin(TAU * t / 7), -1, 1);   // 左右リーン: 既存ぶん×1.6＋周期7秒・振幅0.5のゆっくりした揺れ
+    body.act += 4.5 * Math.sin(TAU * t / 3.5 + 1.3);   // 上下動: 周期3.5秒・振幅4.5px（上半身側で最大）
+  }
   // --- 目: 見る先から、頭が向いたぶんを引く（頭が追いつくと、目は正面へ戻る）
   autoGaze(time);
   target.gazeX = clamp((act.L[0] - hv[0]) * 1.5 + saccade.x * 0.5 + gx, -1, 1);
