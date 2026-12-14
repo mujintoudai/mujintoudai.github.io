@@ -36,7 +36,7 @@
 <header>
   <span class="st" id="stName">ものラジオ PoC</span>
   <span class="tag" id="stTag"></span>
-  <span class="badge">デモ：秘書コード（smokecodex）／音声は Codex 確定ベース音声（irodori-cpu）</span>
+  <span class="badge">デモ：秘書コード（codexcanon・正典素材）／音声は Codex 確定ベース音声（irodori-cpu）</span>
 </header>
 <main>
   <div id="stage"><iframe id="keshin" title="Keshin2D キャスター" allow="autoplay"></iframe></div>
@@ -57,7 +57,7 @@
     <div id="status">
       口パク連携：<span id="lipState">準備中</span> ／ 音量 <span id="levelWrap"><span id="level"></span></span>
       <span id="vowel"></span><br>
-      キャスターは Keshin2D（秘書コード・smokecodex。Keshin2D Unlimited の partsgen でこの VM 上で組み立て）。口の形は、再生中の音声を
+      キャスターは Keshin2D（秘書コード・codexcanon。正典デザイン画からピクセル切り出しした素材で組み立て）。口の形は、再生中の音声を
       Web Audio の AnalyserNode 経由で Keshin2D の母音推定（LPC→あいうえお）に渡して動かしています。
     </div>
   </section>
@@ -85,7 +85,7 @@ function handAudioToKeshin() {
   } catch (e) { /* まだ読み込み中なら次の機会に */ }
 }
 frame.addEventListener('load', () => { handAudioToKeshin(); $('#lipState').textContent = '接続済み（再生すると口が動きます）'; });
-frame.src = 'keshin/index.html?model=smokecodex&ui=0&bg=transparent&mode=demo&extlip=1&bodysway=1&v=r4';   // v= はビューア文書のキャッシュ回避（avatar.js 本体は index.html 側で ?v=Date.now() 付き読み込み済み）
+frame.src = 'keshin/index.html?model=codexcanon&ui=0&bg=transparent&mode=demo&extlip=1&bodysway=1&v=r5';   // v= はビューア文書のキャッシュ回避（avatar.js 本体は index.html 側で ?v=Date.now() 付き読み込み済み）
 setInterval(handAudioToKeshin, 1000); // 読み込み順の保険
 
 const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
