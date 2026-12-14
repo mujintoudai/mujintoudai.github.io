@@ -2205,7 +2205,12 @@ function render(time, dt) {
   body.sh = idle ? (breath * 0.5 + 0.5) * 3.2 * bm : 0;
   body.hb = idle ? Math.sin(bp - 0.5 * bm1 + 0.45 * bm1 * Math.sin(bp - 0.5 * bm1)) * USER.body : 0;   // 頭は、体より少し遅れて上下する
   // 体は、頭の動きに少し遅れてついてくる（ばね。少し行きすぎてから落ち着く）
-  const swayT = F.bodyX * 46 + F.yaw * 0.55 + (idle ? Math.sin(time * 0.0007) * 4 * USER.body : 0), rollT = F.roll * DEG * 0.12 + F.bodyX * 0.02;
+  let swayT = F.bodyX * 46 + F.yaw * 0.55 + (idle ? Math.sin(time * 0.0007) * 4 * USER.body : 0), rollT = F.roll * DEG * 0.12 + F.bodyX * 0.02;
+  if (BODYSWAY) {   // 確認用（?bodysway=1）: bodyX 経由の揺れは bodyT で ×0.18 に減衰し、表示スケール（半画面 1247 モデルpx）では肩が数pxしか動かない。表示上で肩端が ±30px 以上振れるよう、揺れと体の傾きを直接足す。時刻は sim= の凍結フレームでもそのまま効く
+    const bt = time / 1000;
+    swayT += 480 * Math.sin(TAU * bt / 7);          // 肩の水平: 480×0.18×k(≒0.97) ≒ ±84 モデルpx
+    rollT += 0.07 * Math.sin(TAU * bt / 7 + 0.6);   // 肩の水平: 支点（腰）から肩まで ≒1160px × 0.07 ≒ ±81 モデルpx。頭の傾きにも同じ角が乗る（体の傾きとして自然な範囲）
+  }
   const twT = Math.sin((F.yaw / 30) * tune.yawMax * DEG) * 0.1 * bm;
   if (body.sx === null || bm <= 0) { body.sx = swayT; body.rx = rollT; body.tw = twT; body.sv = body.rv = body.tv = 0; }
   else if (dt > 1e-5) {
@@ -2700,9 +2705,9 @@ function runDemo(time) {
   for (const k of ['yaw', 'pitch', 'roll']) { const v = k === 'yaw' ? yaw : k === 'pitch' ? pitch : roll, P = P_OF[k]; target[k] = cur[k] = clamp(v, P.min, P.max); }
   target.bodyX = clamp(hv[0] * 0.45 + act.leanNow, -1, 1);
   body.act = by;
-  if (BODYSWAY) {   // 確認用（?bodysway=1）: 体の揺れを増幅し、髪が体に追従して揺れるのを目で確認できるようにする。頭と表情には触らない
+  if (BODYSWAY) {   // 確認用（?bodysway=1）: 体の揺れを増幅し、髪が体に追従して揺れるのを目で確認できるようにする。頭の向き・表情のパラメータには触らない（大きな揺れ自体は render 側の swayT / rollT への加算で作る）
     target.bodyX = clamp(target.bodyX * 1.6 + 0.5 * Math.sin(TAU * t / 7), -1, 1);   // 左右リーン: 既存ぶん×1.6＋周期7秒・振幅0.5のゆっくりした揺れ
-    body.act += 4.5 * Math.sin(TAU * t / 3.5 + 1.3);   // 上下動: 周期3.5秒・振幅4.5px（上半身側で最大）
+    body.act += 14 * Math.sin(TAU * t / 3.5 + 1.3);   // 上下動: 周期3.5秒・振幅14px（上半身側で最大。表示で ±3〜5px の上下）
   }
   // --- 目: 見る先から、頭が向いたぶんを引く（頭が追いつくと、目は正面へ戻る）
   autoGaze(time);
